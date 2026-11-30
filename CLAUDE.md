@@ -222,9 +222,8 @@ beim nächsten „123“ führt Fia die Aktion über seine eigenen Stichwort-Ant
 „… dann antworte …“ gibt er einen festen Text zurück. Gespeichert in `state.pilotMemory.qa` (`cmd:true` = Aktion).
 Fia versteht außerdem freie Bitten („Kannst du mir bitte die Statistik zeigen?“, „geh zu den Einstellungen“,
 „Wenn ich jetzt sage, sollst du die Patientenliste öffnen“ → wird gleich ausgeführt) über `pilotNavTarget`/`pilotUnwrap`/`pilotRun`.
-**Diktieren (🎤 neben „Senden“):** Web-Speech-API des Browsers (`pilotDictate`). ⚠️ Je nach Gerät geht die Sprache dafür
-zur Erkennung ins Internet (Chrome/Android: Google, iPhone: Apple) — deshalb einmaliger Warnhinweis vorher, nur im Chat-Eingabefeld,
-nichts wird gespeichert. **Papa bitte entscheiden (Regel 2)**; in der nativen App fehlen dafür ggf. Mikrofon-/Spracherkennungs-Berechtigungen.
+**Kein Mikrofon-Knopf in der App (Papas Entscheidung, 30.11.2026):** Die Web-Speech-API kann die Sprache zur Erkennung
+ins Internet schicken (Google/Apple) — das berührt Regel 2. Nicht wieder einbauen; zum Diktieren reicht das Mikrofon der Tastatur.
 **Vorlesen (🔊 an jeder Antwort, Schalter „Vorlesen: an/aus“ im Fia-Kopf, Standard aus):** Sprachausgabe des Geräts
 (`pilotSpeak`), bewusst **nur Stimmen mit `localService`** (kein Internet); gibt es keine deutsche lokale Stimme, sagt Fia das.
 Gemerkt in `state.pilotMemory.autoSpeak`.
