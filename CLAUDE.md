@@ -193,8 +193,19 @@ Rückmeldung eingegangen ist, und pro Fachkraft ein **Profil** (Besuche/Kilomete
 7 Tage, Patienten, Tage mit erledigt/offen, Uhrzeit, Material, Notiz). Daten: `state.tourFeedbackLog`
 (Verlauf je Fachkraft und Tag, wird in `applyReceivedFeedback` mitgeschrieben); `state.tourFeedback[date]`
 bleibt wie vorher (die Tagesplanung liest weiter daraus), alte Rückmeldungen erscheinen über
-`feedbackLog()` ebenfalls. **Bewusst keine Wundfotos** — die Frage, ob Fotos zur Chefin übertragen
-werden dürfen, liegt als GitHub-Issue #101 bei Papa.
+`feedbackLog()` ebenfalls. Die Rückmeldung enthält **keine Wundfotos**; Fotos gehen nur über den
+eigenen Weg im Abschnitt „Datenschutz-Funktionen“ (Issue #101).
+
+## 🔐 Datenschutz-Funktionen (seit 30.11.2026, Papa-Bereich)
+
+Alles steht am Ende von `app.js` (Abschnitt „Datenschutz“, Funktionen `ds…`):
+- **Export** nur noch verschlüsselt (`FiaMed-Sicherung.fiamed`, Passwort ≥ 8 Zeichen); alte JSON-Dateien lassen sich weiter importieren.
+- **Löschfristen** für Besuchsdaten und Wundfotos (Standard „nie“), gelöscht wird nur nach Rückfrage.
+- **Datenschutzhinweis** in den Einstellungen.
+- **Namen kürzen** beim Teilen von Bericht und Nachbestellung („Frau M.“, Standard an). Namen in freien Notizen werden nicht sicher erkannt.
+- **Wundfotos an die Chefin** (Issue #101): erst sichtbar, wenn auf dem jeweiligen Gerät „Pflegedienst hat schriftlich zugestimmt“
+  mit Angabe eingetragen ist. Verschlüsselte Datei (Präfix `FIAMED-FOTOS-1:`), höchstens 6 Fotos, Ansicht nur im Fachkraft-Profil,
+  automatische Löschung bei der Chefin (Standard 30 Tage). Auf echten Handys noch nicht getestet.
 
 ## 🧪 Testmodus für Henri (seit 31.10.2026)
 

@@ -60,13 +60,13 @@ ist jetzt öffentlich**, siehe Warnung oben in `CLAUDE.md`.
       bekommen (alles inline, kein trennbares „Zimmer").~~ **Gelöscht 22.08.2026** — statt
       Warnhinweis einfach entfernt (Quelle + Release), da ohnehin nicht mehr empfohlen.
       README verweist jetzt nur noch auf die Live-Adresse.
-- [ ] **Export nur verschlüsselt** — der JSON-Export ist derzeit eine Klartextdatei mit allen Patientendaten.
-- [ ] **Retention (VORGEZOGEN, siehe unten „Wundfotos"):** automatisches Löschen alter
+- [x] **Export nur verschlüsselt** — der JSON-Export ist derzeit eine Klartextdatei mit allen Patientendaten.
+- [x] **Retention (VORGEZOGEN, siehe unten „Wundfotos"):** automatisches Löschen alter
       Besuchsdaten nach fester Frist (Datenminimierung).
-- [ ] **Teilen-Knopf entschärfen:** „Bericht an Chefin teilen" überträgt volle Klartextnamen
+- [x] **Teilen-Knopf entschärfen:** „Bericht an Chefin teilen" überträgt volle Klartextnamen
       per WhatsApp. Initialen statt voller Namen wären ein billiger, echter Gewinn.
       (Ist-Zustand ohne App ist nicht besser — die Chefin schickt die Liste selbst per WhatsApp.)
-- [ ] **Datenschutzhinweis in der App:** welche Daten wo liegen, wer sie sieht, wie man sie löscht.
+- [x] **Datenschutzhinweis in der App:** welche Daten wo liegen, wer sie sieht, wie man sie löscht.
 - [x] ~~**Bug gemeldet 25.08.2026 (Tante): Tour wirkt zurückgesetzt, wenn die App direkt nach
       einer Änderung geschlossen wird (Swipe im App-Umschalter).**~~ **Behoben 25.08.2026**
       (Henris Fund war goldrichtig, PR #25). Ursache exakt wie von ihm vermutet: Die
@@ -129,12 +129,15 @@ Warnhinweis, Foto-Tipp. Die Speicherung selbst braucht **keine neue Verschlüsse
 Fotos landen im `state`-Objekt und werden dadurch automatisch von `lock.js` mitverschlüsselt.
 
 **Papas Anteil:**
-- [ ] **Retention jetzt wirklich bauen, bevor die Fotos in Umlauf sind** — besonders
+- [x] **Retention jetzt wirklich bauen, bevor die Fotos in Umlauf sind** — besonders
       sensible Bilddaten ohne jede Löschfrist sind ein wachsendes Risiko, das mit jedem
       Foto größer wird. Nicht mehr nur „TODO", siehe Zeile oben in Stufe 1.
 - [ ] Nach Henris Umsetzung stichprobenartig gegenprüfen: Wird wirklich komprimiert
       (Dateigröße nach dem Speichern kontrollieren)? Erscheint der Warnhinweis wirklich
       vor JEDER Teilen-Aktion, auch bei nur einem ausgewählten Foto?
+
+**Stand 30.11.2026:** Export verschlüsselt, Löschfristen einstellbar (Standard „nie“ — Frist noch festlegen),
+Namen kürzen beim Teilen und Datenschutzhinweis sind eingebaut (siehe `CLAUDE.md`, „Datenschutz-Funktionen“).
 
 ## Stufe 2 · Nur wenn die Chefin wirklich mitmachen will
 

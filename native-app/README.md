@@ -51,7 +51,7 @@ die App nicht (sie bittet, erst eine einzurichten).
   passt) und `USE_BIOMETRIC`-Berechtigung.
 - **iOS-`Info.plist`:** `NSFaceIDUsageDescription` (Pflicht, sonst verweigert iOS Face ID).
 - **Gerätewechsel:** Der Keystore-Schlüssel (Android) wandert nie mit; der iOS-Schlüsselbund-
-  Eintrag nur bei verschlüsselten Backups. Verlässlicher Weg: in der App „JSON exportieren",
+  Eintrag nur bei verschlüsselten Backups. Verlässlicher Weg: in der App „Daten exportieren" (verschlüsselt),
   auf dem neuen Gerät importieren.
 - **Alte Installationen aus der PIN-Zeit** werden beim ersten Start einmalig umgestellt
   (alte PIN oder Wiederherstellungscode ein letztes Mal eingeben). Dabei wurde die eigentliche
