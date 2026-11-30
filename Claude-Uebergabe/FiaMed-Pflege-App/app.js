@@ -1309,9 +1309,14 @@ body{margin:0;background:var(--bg);font:15px/1.55 -apple-system,BlinkMacSystemFo
     if(!pass)return;
     try{
       const text=await FiaTour.encryptTourPackage(pass,state,'FIAMED-BACKUP-1:');
-      download('FiaMed-Sicherung.fiamed',text,'text/plain');
+      /* In der Handy-App tut ein Datei-Download nichts – dort geht die Datei über den Teilen-Dialog. */
+      const file=new File([text],'FiaMed-Sicherung.txt',{type:'text/plain'});
+      const native=!!window.Capacitor?.isNativePlatform?.();
+      if(native&&navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:'FiaMed Sicherung (verschlüsselt)'});
+      else if(native){toast('Auf diesem Gerät kann die App keine Datei speichern.');return}
+      else download('FiaMed-Sicherung.fiamed',text,'text/plain');
       toast('Verschlüsselte Sicherung erstellt');
-    }catch{toast('Export hat nicht geklappt.')}
+    }catch(err){if(err?.name!=='AbortError')toast('Export hat nicht geklappt.')}
   }
   async function dsImport(file){
     try{
@@ -1440,6 +1445,7 @@ body{margin:0;background:var(--bg);font:15px/1.55 -apple-system,BlinkMacSystemFo
       const text=await FiaTour.encryptTourPackage(pass,pkg,'FIAMED-FOTOS-1:');
       const file=new File([text],'FiaMed-Wundfotos.txt',{type:'text/plain'});
       if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:'FiaMed Wundfotos (verschlüsselt)'});
+      else if(window.Capacitor?.isNativePlatform?.())toast('Auf diesem Gerät kann die App keine Datei verschicken.');
       else{download('FiaMed-Wundfotos.txt',text,'text/plain');toast('Verschlüsselte Datei gespeichert – bitte an die Chefin schicken.')}
     }catch(err){if(err?.name!=='AbortError')toast('Senden hat nicht geklappt.')}
   }
