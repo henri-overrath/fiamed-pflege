@@ -136,7 +136,7 @@ Fotos landen im `state`-Objekt und werden dadurch automatisch von `lock.js` mitv
       (Dateigröße nach dem Speichern kontrollieren)? Erscheint der Warnhinweis wirklich
       vor JEDER Teilen-Aktion, auch bei nur einem ausgewählten Foto?
 
-**Stand 30.11.2026:** Export verschlüsselt, Löschfristen einstellbar (Standard „nie“ — Frist noch festlegen),
+**Stand 30.11.2026:** Export verschlüsselt, Löschfristen einstellbar (seit 01.12.2026 Standard 6 Monate, Wundfotos 3 Monate),
 Namen kürzen beim Teilen und Datenschutzhinweis sind eingebaut (siehe `CLAUDE.md`, „Datenschutz-Funktionen“).
 
 ## Stufe 2 · Nur wenn die Chefin wirklich mitmachen will

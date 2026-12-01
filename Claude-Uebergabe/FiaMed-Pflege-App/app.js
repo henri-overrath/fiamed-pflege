@@ -1335,9 +1335,13 @@ body{margin:0;background:var(--bg);font:15px/1.55 -apple-system,BlinkMacSystemFo
   }
 
   /* --- Löschfristen. 0 = nie. Gelöscht wird immer erst nach Rückfrage (Regel 6). --- */
+  /* Voreinstellung (Papas Entscheidung, 01.12.2026). 0 = „nie“ bleibt erhalten, wenn jemand das ausgewählt hat.
+     Als Funktionen, weil auf dieser Ebene am Dateiende keine const stehen dürfen. */
+  function DS_MONTHS(){return 6}
+  function DS_PHOTO_MONTHS(){return 3}
   function dsCutoff(months){const d=new Date();d.setHours(0,0,0,0);d.setMonth(d.getMonth()-months);return d.getTime()}
   function dsRetention(apply){
-    const months=Number(state.settings.retentionMonths||0),photoMonths=Number(state.settings.retentionPhotoMonths||0);
+    const months=Number(state.settings.retentionMonths??DS_MONTHS()),photoMonths=Number(state.settings.retentionPhotoMonths??DS_PHOTO_MONTHS());
     let count=0;const photoIds=[];
     const keep=(list,isOld)=>{if(!Array.isArray(list))return list;const rest=list.filter(x=>!isOld(x));count+=list.length-rest.length;return apply?rest:list};
     if(months){
@@ -1367,7 +1371,7 @@ body{margin:0;background:var(--bg);font:15px/1.55 -apple-system,BlinkMacSystemFo
   async function dsRunRetention(){
     const found=dsRetention(false);
     if(!found.count)return;
-    if(!confirm(`Löschfrist erreicht: ${found.count} alte Einträge${found.photoIds.length?` (davon ${found.photoIds.length} Wundfotos)`:''} jetzt endgültig löschen?\n\nAuch die lokalen Sicherungen werden dabei geleert. Das kann nicht rückgängig gemacht werden.`))return;
+    if(!confirm(`Löschfrist erreicht: ${found.count} alte Einträge${found.photoIds.length?` (davon ${found.photoIds.length} Wundfotos)`:''} jetzt endgültig löschen?\n\nAuch die lokalen Sicherungen werden dabei geleert. Das kann nicht rückgängig gemacht werden.\n\n„Abbrechen“ behält alles. Die Frist änderst du unter Einstellungen → Datenschutz.`))return;
     dsRetention(true);
     for(const id of found.photoIds){try{await window.FiaLock?.deletePhoto(id)}catch(err){console.error('Foto konnte nicht gelöscht werden',id,err)}}
     state.backups=[]; /* sonst lebten die gelöschten Daten in den Sicherungen weiter */
@@ -1381,7 +1385,7 @@ body{margin:0;background:var(--bg);font:15px/1.55 -apple-system,BlinkMacSystemFo
       <p><b>Wo liegen die Daten?</b> Nur auf diesem Gerät. Es gibt keinen Server und kein Konto. In der Handy-App sind die Daten verschlüsselt und durch die Gerätesperre geschützt. Die Web-Version ist ungeschützt und nur zum Ausprobieren mit erfundenen Namen gedacht.</p>
       <p><b>Was wird gespeichert?</b> Patientendaten, Besuche, Notizen, Material, Kilometer, Wundfotos und das, was du Fia beibringst.</p>
       <p><b>Was verlässt das Gerät?</b> Nur, was du selbst teilst, exportierst oder druckst. Tour und Rückmeldung sind verschlüsselt. Tagesbericht und Nachbestellliste sind lesbarer Text${state.settings.shareShortNames===false?' mit vollen Namen':' mit gekürzten Namen (Namen in freien Notizen bitte selbst prüfen)'}. Wundfotos sind über „Teilen“ unverschlüsselt. „Navigation“ übergibt die Adresse an die Karten-App.</p>
-      <p><b>Löschen:</b> Löschfristen stellst du in den Einstellungen ein. Wird die App deinstalliert, sind ihre Daten weg. Exportierte Dateien und verschickte Nachrichten musst du selbst löschen.</p>
+      <p><b>Löschen:</b> Voreingestellt werden Besuchsdaten nach ${DS_MONTHS()} und Wundfotos nach ${DS_PHOTO_MONTHS()} Monaten gelöscht, immer erst nach Rückfrage. Ändern kannst du das in den Einstellungen. Wird die App deinstalliert, sind ihre Daten weg. Exportierte Dateien und verschickte Nachrichten musst du selbst löschen.</p>
       <div class="modal-actions"><button type="button" id="closeModal" class="btn">Schließen</button></div></div>`;
     const d=$('#modal');if(!d.open)d.showModal();$('#closeModal').onclick=()=>d.close();
   }
@@ -1395,8 +1399,8 @@ body{margin:0;background:var(--bg);font:15px/1.55 -apple-system,BlinkMacSystemFo
     const consent=s.photoConsent||{};
     box.insertAdjacentHTML('beforeend',`<div class="panel" style="margin-top:20px"><h2>🔒 Datenschutz</h2><form id="dsForm" class="form-grid">
       <label class="full"><input type="checkbox" name="short" ${s.shareShortNames===false?'':'checked'}> Beim Teilen Namen kürzen („Frau M.“)</label>
-      <label>Besuchsdaten löschen<select class="select" name="months">${options(s.retentionMonths)}</select></label>
-      <label>Wundfotos löschen<select class="select" name="photoMonths">${options(s.retentionPhotoMonths)}</select></label>
+      <label>Besuchsdaten löschen<select class="select" name="months">${options(s.retentionMonths??DS_MONTHS())}</select></label>
+      <label>Wundfotos löschen<select class="select" name="photoMonths">${options(s.retentionPhotoMonths??DS_PHOTO_MONTHS())}</select></label>
       <label class="full"><input type="checkbox" name="consent" ${consent.on?'checked':''}> <span>Der Pflegedienst hat <b>schriftlich zugestimmt</b>, dass Wundfotos verschlüsselt an die Chefin gehen</span></label>
       <label class="full">Wer hat wann zugestimmt?<input name="consentBy" value="${esc(consent.by||'')}" placeholder="z. B. Pflegedienstleitung, Datum"></label>
       ${isChefSide()?`<label>Empfangene Wundfotos löschen nach<select class="select" name="keepDays">${[7,14,30,90].map(n=>`<option value="${n}" ${Number(s.photoKeepDays||30)===n?'selected':''}>${n} Tagen</option>`).join('')}</select></label>`:''}

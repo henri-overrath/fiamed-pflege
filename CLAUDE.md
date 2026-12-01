@@ -200,7 +200,8 @@ eigenen Weg im Abschnitt „Datenschutz-Funktionen“ (Issue #101).
 
 Alles steht am Ende von `app.js` (Abschnitt „Datenschutz“, Funktionen `ds…`):
 - **Export** nur noch verschlüsselt (`FiaMed-Sicherung.fiamed`, Passwort ≥ 8 Zeichen); alte JSON-Dateien lassen sich weiter importieren.
-- **Löschfristen** für Besuchsdaten und Wundfotos (Standard „nie“), gelöscht wird nur nach Rückfrage.
+- **Löschfristen**: Standard Besuchsdaten 6 Monate, Wundfotos 3 Monate (Papas Entscheidung, 01.12.2026; setzt voraus, dass die
+  offizielle Pflegedokumentation im System des Pflegedienstes liegt). „nie“ ist wählbar, gelöscht wird nur nach Rückfrage.
 - **Datenschutzhinweis** in den Einstellungen.
 - **Namen kürzen** beim Teilen von Bericht und Nachbestellung („Frau M.“, Standard an). Namen in freien Notizen werden nicht sicher erkannt.
 - **Wundfotos an die Chefin** (Issue #101): erst sichtbar, wenn auf dem jeweiligen Gerät „Pflegedienst hat schriftlich zugestimmt“
