@@ -1,4 +1,4 @@
-const CACHE = 'fiamed-pflege-pwa-v100';
+const CACHE = 'fiamed-pflege-pwa-v101';
 const APP_FILES = [
   './',
   './index.html',
